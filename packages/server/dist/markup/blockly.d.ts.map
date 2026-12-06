@@ -1,0 +1,1 @@
+{"version":3,"file":"blockly.d.ts","sourceRoot":"","sources":["../../markup/blockly.ts"],"names":[],"mappings":"AAAA;;;;GAIG;AAaH;;;;GAIG;AACH,QAAA,MAAM,oBAAoB,GAAI,YAAY;IAAE,MAAM,EAAE,MAAM,CAAA;CAAE,WAexD,CAAC;AAEL;;;GAGG;AACH,QAAA,MAAM,cAAc,GAAI,YAAY,OAAO,WAoElC,CAAC;AAEV,OAAO,EAAE,oBAAoB,EAAE,cAAc,EAAE,CAAC"}

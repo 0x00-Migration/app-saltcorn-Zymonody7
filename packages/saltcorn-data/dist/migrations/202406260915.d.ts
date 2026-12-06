@@ -1,0 +1,2 @@
+export const sql: "insert into _sc_fields(table_id, name, label, type, attributes, required, is_unique)\n       values((select id from _sc_tables where name='users'),'role_id','Role','Integer', '{\"min_role_write\": 1}', false, false)";
+//# sourceMappingURL=202406260915.d.ts.map

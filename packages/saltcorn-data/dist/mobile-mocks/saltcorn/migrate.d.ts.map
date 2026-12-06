@@ -1,0 +1,1 @@
+{"version":3,"file":"migrate.d.ts","sourceRoot":"","sources":["../../../mobile-mocks/saltcorn/migrate.ts"],"names":[],"mappings":"AAIA,eAAO,MAAM,OAAO,GAClB,WAAW,MAAM,EACjB,WAAW,OAAO,KACjB,OAAO,CAAC,IAAI,CAAO,CAAC;AAEvB,eAAO,MAAM,sBAAsB,QAAa,OAAO,CAAC,IAAI,CAAO,CAAC;AAEpE,eAAO,MAAM,iBAAiB,QAAa,OAAO,CAAC,GAAG,EAAE,CAAO,CAAC"}

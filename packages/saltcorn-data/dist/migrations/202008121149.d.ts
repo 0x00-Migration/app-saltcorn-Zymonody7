@@ -1,0 +1,3 @@
+export const sql_pg: "\nalter table _sc_views add column min_role integer NOT NULL references _sc_roles(id) default 10;\nupdate _sc_views set min_role = (case when is_public then 10 else 8 end);\nalter table _sc_views drop column is_public;\n";
+export const sql_sqlite: "\nalter table _sc_views add column min_role integer NOT NULL references _sc_roles(id) default 10;\nupdate _sc_views set min_role = (case when is_public then 10 else 8);\n";
+//# sourceMappingURL=202008121149.d.ts.map

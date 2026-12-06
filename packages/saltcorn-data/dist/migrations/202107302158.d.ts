@@ -1,0 +1,3 @@
+export const sql_pg: "CREATE UNLOGGED TABLE IF NOT EXISTS _sc_event_log (\n    id serial primary key,\n    event_type text NOT NULL,\n    channel text,\n    occur_at timestamp not null,\n    user_id int,\n    payload jsonb\n);";
+export const sql_sqlite: "CREATE TABLE _sc_event_log (\n    id integer primary key,\n    event_type text NOT NULL,\n    channel text,\n    occur_at timestamp not null,\n    user_id int,\n    payload json\n);";
+//# sourceMappingURL=202107302158.d.ts.map

@@ -1,0 +1,3 @@
+export const sql_pg: "CREATE UNLOGGED TABLE IF NOT EXISTS _sc_notifications (\n  id serial primary key,\n  created timestamptz NOT NULL,\n  title text not null,\n  body text,\n  link text,\n  user_id int references users(id) not null,\n  read boolean not null\n);";
+export const sql_sqlite: "CREATE TABLE _sc_notifications (\n  id integer primary key,\n  created timestamptz NOT NULL,\n  title text not null,\n  body text,\n  link text,\n  user_id int references users(id) not null,\n  read boolean not null\n);";
+//# sourceMappingURL=202303201126.d.ts.map

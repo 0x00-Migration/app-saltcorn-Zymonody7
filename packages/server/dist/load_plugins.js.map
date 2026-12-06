@@ -1,0 +1,1 @@
+{"version":3,"file":"load_plugins.js","sourceRoot":"","sources":["../load_plugins.js"],"names":[],"mappings":"AAAA,OAAO,MAAM,MAAM,8BAA8B,CAAC;AAElD,4FAA4F;AAC5F,eAAe;IACb,oBAAoB,EAAE,MAAM,CAAC,oBAAoB;IACjD,cAAc,EAAE,MAAM,CAAC,cAAc;IACrC,UAAU,EAAE,MAAM,CAAC,UAAU;IAC7B,aAAa,EAAE,MAAM,CAAC,aAAa;IACnC,cAAc,EAAE,MAAM,CAAC,cAAc;IACrC,mBAAmB,EAAE,MAAM,CAAC,mBAAmB;CAChD,CAAC"}

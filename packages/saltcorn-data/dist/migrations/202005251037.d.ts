@@ -1,0 +1,2 @@
+export const sql: "\nupdate _sc_roles set id= 10 where role='public';\nupdate _sc_roles set id= 8 where role='user';\nupdate _sc_roles set id= 4 where role='staff';\n";
+//# sourceMappingURL=202005251037.d.ts.map

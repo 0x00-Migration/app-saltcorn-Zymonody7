@@ -134,7 +134,8 @@ const ipLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, // 60 minutes
   max: 100, // limit each IP to 100 requests per windowMs
   handler,
-  validate: { trustProxy: false },
+  keyGenerator: (req) => req.ip || "local",
+  validate: { trustProxy: false, ip: false },
 });
 
 const userLimiter = rateLimit({

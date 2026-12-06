@@ -1,0 +1,1 @@
+{"version":3,"file":"table_node.d.ts","sourceRoot":"","sources":["../../../diagram/nodes/table_node.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,aAAa,EAAE,MAAM,gDAAgD,CAAC;AAE/E,OAAO,EAAE,WAAW,EAAE,MAAM,8CAA8C,CAAC;AAC3E,OAAO,IAAI,MAAM,WAAW,CAAC;AAE7B,qBAAa,SAAU,SAAQ,IAAI;IACjC,KAAK,EAAE,aAAa,CAAC;gBAET,KAAK,EAAE,aAAa,EAAE,IAAI,EAAE,KAAK,CAAC,WAAW,CAAC;IAK1D,YAAY;CASb"}

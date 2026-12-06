@@ -1,0 +1,2 @@
+export const sql: "create table IF NOT EXISTS _sc_errors (\n    id serial primary key,\n    stack text NOT NULL,\n    message text NOT NULL,\n    occur_at timestamp not null,\n    tenant text NOT NULL,\n    user_id int,\n    url text not null,\n    headers jsonb not null\n);";
+//# sourceMappingURL=202006051507.d.ts.map
