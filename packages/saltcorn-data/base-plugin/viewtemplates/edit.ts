@@ -782,9 +782,14 @@ const render = async ({
 
   if (destination_type === "Back to referer") {
     form.hidden("_referer");
+    const isPageEmbed =
+      typeof req.originalUrl === "string" &&
+      req.originalUrl.startsWith("/page/");
     form.values._referer = mobileReferrer
       ? mobileReferrer
-      : req.headers?.referer;
+      : isPageEmbed
+        ? req.originalUrl
+        : req.headers?.referer || req.originalUrl || "/";
   }
   if (hiddenLoginDest && req.query.dest) {
     form.hidden("dest");
@@ -1745,8 +1750,14 @@ const whenDone = async (
     const db_row = await table.getRow({ [table.pk_name]: originalID });
     row = { ...db_row, ...row0 };
   } else row = row0;
-  if (destination_type === "Back to referer" && body._referer) {
-    res_redirect(toSafeRelativeUrl(body._referer));
+  if (destination_type === "Back to referer") {
+    const ref =
+      body._referer &&
+      body._referer !== "undefined" &&
+      body._referer !== "null"
+        ? body._referer
+        : req.headers?.referer || "/";
+    res_redirect(toSafeRelativeUrl(ref));
     return;
   } else if (destination_type === "Page" && page_when_done) {
     res_redirect(`/page/${page_when_done}`);

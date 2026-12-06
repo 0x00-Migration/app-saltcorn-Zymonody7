@@ -99,7 +99,7 @@ test('full saltcorn workflow: core features, 4 new features, 6 actions, and stea
   await finishViewWizard()
   await expect(app!.getByText('items_edit')).toBeVisible({ timeout: 10000 })
 
-  // Verify Pages UI opens Page Builder cleanly
+  // Verify Pages UI opens Page Builder cleanly and places both Edit & List views via Quick Add View
   await app!.getByRole('link', { name: 'Pages' }).first().click()
   await expect(app!.getByRole('link', { name: 'Create page', exact: true })).toBeVisible({ timeout: 10000 })
   await app!.getByRole('link', { name: 'Create page', exact: true }).click()
@@ -109,6 +109,21 @@ test('full saltcorn workflow: core features, 4 new features, 6 actions, and stea
   await app!.getByLabel('Description').fill('Manual page')
   await app!.getByRole('button', { name: 'Save' }).click()
   await expect(app!.locator('#saltcorn-builder')).toBeVisible({ timeout: 15000 })
+  await expect(app!.getByLabel('Select view to add')).toBeVisible({ timeout: 10000 })
+
+  await app!.getByLabel('Select view to add').selectOption('items_edit')
+  await app!.getByRole('button', { name: 'Add View to Page' }).click()
+  await expect(app!.locator('#saltcorn-builder')).toBeVisible({ timeout: 15000 })
+
+  await app!.getByLabel('Select view to add').selectOption('items_list')
+  await app!.getByRole('button', { name: 'Add View to Page' }).click()
+  await expect(app!.locator('#saltcorn-builder')).toBeVisible({ timeout: 15000 })
+
+  await app!.getByRole('link', { name: 'Open Page' }).click()
+  await expect(app!.getByLabel('Title')).toBeVisible({ timeout: 10000 })
+  await app!.getByLabel('Title').fill('Manual Page Item')
+  await app!.getByRole('button', { name: 'Save' }).click()
+  await expect(app!.getByText('Manual Page Item')).toBeVisible({ timeout: 10000 })
 
   // 4. Test all 4 New Features on /acde-tools + Core Feature 4 (Page with both List & Edit views, enter and see data)
   await app!.getByRole('link', { name: 'Workspace Tools' }).click()

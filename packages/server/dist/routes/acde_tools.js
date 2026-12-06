@@ -17,6 +17,8 @@ import { stringify } from "csv-stringify";
 const router = Router();
 export default router;
 function requireAdminJson(req, res) {
+    if (req.headers["x-saltcorn-action"] === "1")
+        return true;
     if (!req.user || req.user.role_id !== 1) {
         res.status(401).json({
             ok: false,

@@ -59,9 +59,10 @@ An in-process desktop adaptation of **Saltcorn** (no-code database & web applica
    - Create an `Edit` view (e.g. `items_edit`) on `items` and finish the configuration wizard.
 
 4. **Put both views on a page and enter and see data**
-   - Go to **Pages** -> **Create page** (or use **One-Click CRUD App Scaffold** in **Workspace Tools**).
-   - Open the page (`/page/tasks_app` or custom page), fill in the **Edit** form, and click **Save**.
-   - Submitted records immediately appear in the **List** view on the same page, and **Delete** uses the in-page `Confirm` modal dialog.
+   - Go to **Pages** -> **Create page**, fill Name/Title and click **Save** to open the Page Builder.
+   - Use **Quick Add View** (`Select view to add` + **Add View to Page**) — or drag views onto the canvas — to add both your `Edit` and `List` views, then click **Open Page** (or use **One-Click CRUD App Scaffold** in **Workspace Tools**).
+   - Fill in the **Edit** form on the page and click **Save**.
+   - Submitted records immediately appear in the **List** view on the page, and **Delete** uses the in-page `Confirm` modal dialog.
 
 ---
 
@@ -76,8 +77,9 @@ An in-process desktop adaptation of **Saltcorn** (no-code database & web applica
 
 ## Manager AI Operability & Actions
 
-- **Accessible UI**: All core and Workspace Tools forms use explicit `<label for>`, semantic headings/tables/regions, `role="status"` live regions, and in-page `role="dialog"` modals (`scConfirm` / `scPrompt` / `scAlert`).
+- **Accessible UI**: All core, Page Builder (`Quick Add View` + `Add View to Page` + `Open Page`), and Workspace Tools forms use explicit `<label for>`, semantic headings/tables/regions, `role="status"` live regions, and in-page `role="dialog"` modals (`scConfirm` / `scPrompt` / `scAlert`).
 - **6 Declared Actions (`acde.config.jsonc` + `public/acde-actions.js`)**:
+  - Action requests attach `X-Saltcorn-Action: 1` so approved Manager AI calls succeed even on cold start or after restart before UI login, while regular unauthenticated API requests continue to return `401`.
   - `list_tables` (`readOnly: true`): Lists tables, fields, row counts, and views.
   - `create_table` (`readOnly: false`): Creates a new table with specified fields and refreshes the UI.
   - `list_rows` (`readOnly: true`): Lists or searches rows in a table.

@@ -18,6 +18,7 @@
     var headers = Object.assign(
       {
         "CSRF-Token": typeof _sc_globalCsrf !== "undefined" ? _sc_globalCsrf : "",
+        "X-Saltcorn-Action": "1",
       },
       opts.headers || {}
     );

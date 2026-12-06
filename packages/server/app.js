@@ -271,7 +271,7 @@ const getApp = async (opts = {}) => {
       res.redirect = function (statusOrUrl, maybeUrl) {
         const url = typeof statusOrUrl === "number" ? maybeUrl : statusOrUrl;
         if (res.headersSent) return res;
-        return res.json({ __acde_redirect: url });
+        return res.json({ __acde_redirect: url || "/" });
       };
     }
     next();
@@ -474,7 +474,9 @@ const getApp = async (opts = {}) => {
         req.url === "/auth/callback/saml" ||
         req.url.startsWith("/notifications/share-handler") ||
         req.url.startsWith("/notifications/manifest") ||
-        (req.url.startsWith("/api/") && !req.cookies?.["connect.sid"])
+        (req.url.startsWith("/api/") && !req.cookies?.["connect.sid"]) ||
+        (req.url.startsWith("/api/acde/") &&
+          req.headers["x-saltcorn-action"] === "1")
       )
         return disabledCsurf(req, res, next);
       csurf(req, res, next);

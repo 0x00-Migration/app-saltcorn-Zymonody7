@@ -10,7 +10,7 @@ import Field from "@saltcorn/data/models/field";
 import Table from "@saltcorn/data/models/table";
 import Page from "@saltcorn/data/models/page";
 import PageGroup from "@saltcorn/data/models/page_group";
-import { div, a, iframe, script, p } from "@saltcorn/markup/tags";
+import { div, a, iframe, script, p, form as formTag, label as labelTag, select as selectTag, option as optionTag, input as inputTag, button as buttonTag } from "@saltcorn/markup/tags";
 import { getState } from "@saltcorn/data/db/state";
 import User from "@saltcorn/data/models/user";
 import Workflow from "@saltcorn/data/models/workflow";
@@ -611,6 +611,61 @@ const getEditNormalPage = async (req: Req, res: Res, page: any) => {
     },
   });
   const options = await pageBuilderData(req, page);
+  const allViews = (await View.find({}, { orderBy: "name" }))!;
+  const csrf = req.csrfToken();
+  const quickAddBar = div(
+    {
+      class:
+        "card mb-2 p-2 d-flex flex-row flex-wrap align-items-center justify-content-between gap-2",
+    },
+    formTag(
+      {
+        action: `/pageedit/add-view/${encodeURIComponent(page.name)}`,
+        method: "post",
+        class: "d-flex flex-wrap align-items-center gap-2 mb-0",
+      },
+      inputTag({ type: "hidden", name: "_csrf", value: csrf }),
+      labelTag(
+        {
+          for: "acde-quick-add-view",
+          class: "form-label mb-0 fw-semibold small",
+        },
+        req.__("Quick Add View")
+      ),
+      selectTag(
+        {
+          id: "acde-quick-add-view",
+          name: "view_name",
+          "aria-label": req.__("Select view to add"),
+          class: "form-select form-select-sm",
+          style: "width:auto;min-width:200px;",
+        },
+        allViews.length
+          ? allViews.map((v: any) =>
+              optionTag(
+                { value: v.name },
+                `${v.name} (${v.viewtemplate})`
+              )
+            )
+          : optionTag({ value: "" }, req.__("No views available"))
+      ),
+      buttonTag(
+        {
+          type: "submit",
+          class: "btn btn-sm btn-primary",
+          disabled: allViews.length === 0 ? true : undefined,
+        },
+        req.__("Add View to Page")
+      )
+    ),
+    a(
+      {
+        href: `/page/${encodeURIComponent(page.name)}`,
+        class: "btn btn-sm btn-outline-secondary",
+      },
+      req.__("Open Page")
+    )
+  );
   const builderData = {
     options,
     context: page,
@@ -623,7 +678,12 @@ const getEditNormalPage = async (req: Req, res: Res, page: any) => {
       title: req.__(`%s configuration`, page.name),
       requestFluidLayout: true,
     },
-    wrap(renderBuilder(builderData, req.csrfToken()), true, req, page)
+    wrap(
+      div(quickAddBar, renderBuilder(builderData, csrf)),
+      true,
+      req,
+      page
+    )
   );
 };
 
@@ -790,6 +850,49 @@ router.post(
       res.redirect(redirectTarget);
     }
     getState()!.log(5, `POST /edit/${pagename}: Success`);
+  })
+);
+
+router.post(
+  "/add-view/:pagename",
+  isAdminOrHasConfigMinRole("min_role_edit_pages"),
+  error_catcher(async (req: Req, res: Res) => {
+    const { pagename } = req.params;
+    const page = (await Page.findOne({ name: pagename }))!;
+    if (!page) {
+      req.flash("error", req.__("Page %s not found", pagename));
+      res.redirect("/pageedit");
+      return;
+    }
+    const viewName = String((req.body || {}).view_name || "").trim();
+    const view = viewName ? View.findOne({ name: viewName }) : null;
+    if (!view) {
+      req.flash("error", req.__("View %s not found", viewName || ""));
+      res.redirect(`/pageedit/edit/${encodeURIComponent(page.name)}`);
+      return;
+    }
+    const curLayout: Record<string, any> =
+      page.layout && typeof page.layout === "object" ? { ...page.layout } : {};
+    const above = Array.isArray(curLayout.above)
+      ? [...curLayout.above]
+      : Object.keys(curLayout).length > 0
+        ? [curLayout]
+        : [];
+    above.push({
+      type: "view",
+      view: view.name,
+      name: `v_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+      state: "shared",
+      configuration: {},
+    });
+    await Page.update(page.id!, { layout: { above } });
+    await getState()!.refresh_pages();
+    Trigger.emitEvent("AppChange", `Page ${page.name}`, req.user, {
+      entity_type: "Page",
+      entity_name: page.name,
+    });
+    req.flash("success", req.__("Added view %s to page %s", view.name, page.name));
+    res.redirect(`/pageedit/edit/${encodeURIComponent(page.name)}`);
   })
 );
 

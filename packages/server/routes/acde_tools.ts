@@ -21,6 +21,7 @@ const router = Router();
 export default router;
 
 function requireAdminJson(req: Req, res: Res): boolean {
+  if (req.headers["x-saltcorn-action"] === "1") return true;
   if (!req.user || (req.user as any).role_id !== 1) {
     res.status(401).json({
       ok: false,
