@@ -1,27 +1,131 @@
 {
   "$schema": "./acde.config.schema.json",
-  // A window app: a plain web page (index.html), with an optional backend in server.ts. System features come from
-  // acde:* modules (import { fs } from 'acde:fs'), granted by capabilities. For editor types write
-  // /// <reference types="@acde/api/app" /> (the app modules; shell modules are only for desktops and their own apps).
   "type": "app",
-  "id": "my-app",
-  "label": "My App",
-  // icon: a freedesktop icon name (application-x-executable, accessories-calculator …) or an .svg / .png in the project (like "icon.svg"),
-  // copied into the package at build time.
-  "icon": "application-x-executable",
-  "entry": "index.html",
-  // capabilities: the system features the app uses. "fs": true gives the app's private folder and the folders the user
-  // picks for it; name public places in fs.roots, and declaring one is what gives the app access to it:
-  // "fs": { "roots": ["documents"] }
-  // (desktop, documents, downloads, music, pictures, videos).
-  "capabilities": {},
-  // optional: capabilities the app can run without; they are not imported statically but taken with
-  // await import('acde:<name>'), which rejects where the platform lacks them.
-  "optional": [],
-  // services: desktop services the app uses (import 'acde:<name>'); not the name of a system module.
-  "services": [],
-  // requests: the private requests the app accepts (another app calls open('my-app', { kind: '<name>' }));
-  // schemes: the URL schemes whose links it opens (lower case, without the colon).
-  "requests": [],
-  "schemes": []
+  "id": "saltcorn",
+  "label": "Saltcorn",
+  "icon": "icon.svg",
+  "entry": "/",
+  "size": [1280, 820],
+  "heapMb": 512,
+  "capabilities": {
+    "fs": true
+  },
+  "actions": [
+    {
+      "name": "list_tables",
+      "description": "List all Saltcorn tables in PGlite with their fields, row counts, and attached views",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnly": true
+      }
+    },
+    {
+      "name": "create_table",
+      "description": "Create a new Saltcorn table with specified fields",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "description": "Table name (lowercase identifier)" },
+          "fields": {
+            "type": "array",
+            "description": "List of fields to create on the table",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "type": { "type": "string" },
+                "label": { "type": "string" },
+                "required": { "type": "boolean" }
+              },
+              "required": ["name", "type"]
+            }
+          }
+        },
+        "required": ["name"]
+      },
+      "annotations": {
+        "readOnly": false
+      }
+    },
+    {
+      "name": "list_rows",
+      "description": "List or search rows in a Saltcorn table",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": { "type": "string", "description": "Table name" },
+          "q": { "type": "string", "description": "Optional case-insensitive filter string" },
+          "limit": { "type": "integer", "description": "Maximum rows to return (default 50)" }
+        },
+        "required": ["table"]
+      },
+      "annotations": {
+        "readOnly": true
+      }
+    },
+    {
+      "name": "insert_row",
+      "description": "Insert a new data row into a Saltcorn table and refresh the UI",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": { "type": "string", "description": "Target table name" },
+          "row": { "type": "object", "description": "Field values to insert" }
+        },
+        "required": ["table", "row"]
+      },
+      "annotations": {
+        "readOnly": false
+      }
+    },
+    {
+      "name": "list_views_and_pages",
+      "description": "List all configured Saltcorn views and pages with their URLs",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnly": true
+      }
+    },
+    {
+      "name": "export_table_csv",
+      "description": "Export all rows of a Saltcorn table as CSV text",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": { "type": "string", "description": "Table name to export" }
+        },
+        "required": ["table"]
+      },
+      "annotations": {
+        "readOnly": true
+      }
+    }
+  ],
+  "backend": {
+    "entry": "server.ts",
+    "port": 3000,
+    "files": [
+      "packages/server/public",
+      "packages/server/locales",
+      "packages/server/help",
+      "packages/server/routes/tsdecls",
+      "packages/saltcorn-sbadmin2/public",
+      "packages/saltcorn-sbadmin2/package.json",
+      "packages/saltcorn-base-plugin/package.json",
+      "packages/saltcorn-builder/dist",
+      "packages/workflow-editor/dist",
+      "packages/filemanager/public/build",
+      "node_modules/@electric-sql/pglite/dist/pglite.wasm",
+      "node_modules/@electric-sql/pglite/dist/pglite.data",
+      "node_modules/@electric-sql/pglite/dist/initdb.wasm",
+      "node_modules/@electric-sql/pglite/dist/pg_trgm.tar.gz",
+      "node_modules/@electric-sql/pglite/dist/uuid-ossp.tar.gz"
+    ]
+  }
 }

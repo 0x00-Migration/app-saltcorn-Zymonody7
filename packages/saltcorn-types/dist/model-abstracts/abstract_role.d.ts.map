@@ -1,0 +1,1 @@
+{"version":3,"file":"abstract_role.d.ts","sourceRoot":"","sources":["../../model-abstracts/abstract_role.ts"],"names":[],"mappings":"AAAA;;;;GAIG;AAEH,oDAAoD;AACpD,MAAM,WAAW,YAAY;IAC3B,EAAE,EAAE,MAAM,CAAC;IACX,IAAI,EAAE,MAAM,CAAC;CACd;AAED,wDAAwD;AACxD,MAAM,MAAM,OAAO,GAAG,YAAY,CAAA;AAElC,sEAAsE;AACtE,MAAM,MAAM,QAAQ,GAAG,EAAE,GAAG,OAAO,CAAC"}

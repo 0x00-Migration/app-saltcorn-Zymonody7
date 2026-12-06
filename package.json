@@ -1,14 +1,49 @@
 {
-  "name": "my-app",
+  "name": "saltcorn-dopame",
+  "version": "1.7.0-beta.6",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "./packages/*"
+  ],
   "scripts": {
     "dev": "acdev dev",
     "build": "acdev build",
-    "check": "acdev check"
+    "check": "acdev check",
+    "tsc": "tsc --build tsconfig.saltcorn.json"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@saltcorn/admin-models": "workspace:*",
+    "@saltcorn/base-plugin": "workspace:*",
+    "@saltcorn/builder": "workspace:*",
+    "@saltcorn/common-code": "workspace:*",
+    "@saltcorn/data": "workspace:*",
+    "@saltcorn/db-common": "workspace:*",
+    "@saltcorn/filemanager": "workspace:*",
+    "@saltcorn/markup": "workspace:*",
+    "@saltcorn/plain-date": "workspace:*",
+    "@saltcorn/plugins-loader": "workspace:*",
+    "@saltcorn/postgres": "workspace:*",
+    "@saltcorn/sbadmin2": "workspace:*",
+    "@saltcorn/server": "workspace:*",
+    "@saltcorn/types": "workspace:*",
+    "@saltcorn/workflow-editor": "workspace:*",
+    "socket.io": "4.8.1"
   },
   "devDependencies": {
-    "@acde/api": "file:./.acde-sdk"
+    "@acde/api": "file:./.acde-sdk",
+    "@types/node": "^20.14.7",
+    "typescript": "5.9.2"
+  },
+  "overrides": {
+    "fs-extra": "11.3.5",
+    "undici": "7.12.0",
+    "parse5": "7.2.1",
+    "parse5-htmlparser2-tree-adapter": "7.0.0",
+    "express": "^5.0.1",
+    "ajv": "^8.18.0",
+    "tar": "^7.5.22"
   },
   "packageManager": "bun@1.4.5"
 }
